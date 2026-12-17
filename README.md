@@ -3,11 +3,6 @@
 <h1>LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color</h1>
 <h2>ACM Multimedia 2026</h2>
 
-<a href="https://github.com/xmdcv">Mingda Xu</a><sup>&#42;</sup> &nbsp; · &nbsp; Xuanchen Lu<sup>&#42;</sup> &nbsp; · &nbsp; Boyu Cao &nbsp; · &nbsp; Xiaohan Zhang &nbsp; · &nbsp; Qi Liu<sup>†</sup>
-
-South China University of Technology<br>
-<sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
-
 [🌐 Homepage](https://xmdcv.github.io/LeanGS-demo/paper/) &nbsp; | &nbsp; [📄 Paper](https://doi.org/10.1145/3767308.3835628) &nbsp; | &nbsp; [🎮 Interactive Demo](https://github.com/xmdcv/LeanGS-demo) &nbsp; | &nbsp; [中文说明](README_zh-CN.md)
 
 </div>

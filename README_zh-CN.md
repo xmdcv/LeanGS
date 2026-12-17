@@ -3,11 +3,6 @@
 <h1>LeanGS：通过注意力加权删点与分解式视角相关颜色，实现紧凑三维高斯表示</h1>
 <h2>2026 年 ACM 国际多媒体会议</h2>
 
-Mingda Xu（许明达）<sup>&#42;</sup> &nbsp; · &nbsp; Xuanchen Lu<sup>&#42;</sup> &nbsp; · &nbsp; Boyu Cao &nbsp; · &nbsp; Xiaohan Zhang &nbsp; · &nbsp; Qi Liu<sup>†</sup>
-
-华南理工大学<br>
-<sub>* 共同第一作者 &nbsp; · &nbsp; † 通讯作者</sub>
-
 [🌐 论文主页](https://xmdcv.github.io/LeanGS-demo/paper/) &nbsp; | &nbsp; [📄 论文](https://doi.org/10.1145/3767308.3835628) &nbsp; | &nbsp; [🎮 交互演示](https://github.com/xmdcv/LeanGS-demo) &nbsp; | &nbsp; [英文说明](README.md)
 
 </div>
