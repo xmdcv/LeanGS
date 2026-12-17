@@ -3,7 +3,7 @@
 <h1>LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color</h1>
 <h2>ACM Multimedia 2026</h2>
 
-[🌐 Homepage](https://xmdcv.github.io/LeanGS-demo/paper/) &nbsp; | &nbsp; [📄 Paper](https://doi.org/10.1145/3767308.3835628) &nbsp; | &nbsp; [🎮 Interactive Demo](https://github.com/xmdcv/LeanGS-demo) &nbsp; | &nbsp; [中文说明](README_zh-CN.md)
+[🌐 Homepage](https://xmdcv.github.io/LeanGS-demo/paper/) &nbsp; | &nbsp; [📄 Paper](https://doi.org/10.1145/3767308.3835628) &nbsp; | &nbsp; [🎮 Interactive Demo](https://xmdcv.github.io/LeanGS-demo/) &nbsp; | &nbsp; [中文说明](README_zh-CN.md)
 
 </div>
 
