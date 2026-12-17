@@ -1,26 +1,58 @@
 <div align="center">
 
-# LeanGS
-### Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color
+<img src="assets/project-banner.png" width="100%" alt="LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color. ACM Multimedia 2026. 24.88 MB average model size, 96.3% smaller than standard 3DGS, and 0.06 dB PSNR decrease." />
 
 **ACM Multimedia 2026**
 
-Mingda Xu · Xuanchen Lu · Boyu Cao · Xiaohan Zhang · Qi Liu  
-South China University of Technology
+<a href="https://github.com/xmdcv">Mingda Xu</a><sup>&#42;</sup> &nbsp; · &nbsp; Xuanchen Lu<sup>&#42;</sup> &nbsp; · &nbsp; Boyu Cao &nbsp; · &nbsp; Xiaohan Zhang &nbsp; · &nbsp; Qi Liu<sup>†</sup>
 
-[Paper](https://doi.org/10.1145/3767308.3835628) · [中文说明](README_zh-CN.md) · [Data preparation](docs/DATASETS.md) · [Experiment guide](docs/EXPERIMENTS.md)
+South China University of Technology<br>
+<sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
 
-![LeanGS overview](assets/teaser.png)
+<a href="https://doi.org/10.1145/3767308.3835628"><img src="assets/badges/paper.svg" alt="Read the paper" /></a>
+<a href="https://github.com/xmdcv/LeanGS-demo"><img src="assets/badges/demo.svg" alt="Project page and interactive demos" /></a>
+<a href="README_zh-CN.md"><img src="assets/badges/chinese.svg" alt="中文说明" /></a>
+<a href="docs/DATASETS.md"><img src="assets/badges/data.svg" alt="Data preparation" /></a>
+<a href="docs/EXPERIMENTS.md"><img src="assets/badges/experiments.svg" alt="Experiment guide" /></a>
+
+[Overview](#overview) · [Method](#method) · [Getting started](#getting-started) · [Training](#train-one-scene) · [Evaluation](#render-and-evaluate) · [Citation](#citation)
 
 </div>
 
-LeanGS reduces storage for 3D Gaussian Splatting by removing redundant primitives and factoring view-dependent color into per-Gaussian coefficients and a shared learned basis.
+## Overview
 
-The paper reports **24.88 MB** average model size across 13 scenes, a **96.3%** reduction relative to standard 3DGS, with a **0.06 dB** decrease in average PSNR.
+**Compact at the source. Ready to render.** LeanGS jointly removes redundant Gaussians and factors view-dependent appearance into a small set of per-Gaussian coefficients and a shared learned basis. Both modules operate during training, without requiring post-hoc compression to reach the reported model size.
 
-![Method pipeline](assets/pipeline.png)
+| Average model size | Storage reduction | PSNR decrease | Evaluation |
+| :---: | :---: | :---: | :---: |
+| **24.88 MB** | **96.3%** | **0.06 dB** | **13 scenes · 3 datasets** |
 
-## Installation
+<sub>Results reported in the paper, relative to standard 3DGS and before optional post-hoc compression. Browser export sizes are listed separately in the companion viewer.</sub>
+
+### Project page & interactive scenes
+
+The [companion repository](https://github.com/xmdcv/LeanGS-demo) contains the project website and **13 browser-based scenes** from Mip-NeRF 360, Tanks & Temples, and Deep Blending. It also supports local LeanGS and standard 3DGS model loading. This repository contains the training, rendering, and evaluation implementation.
+
+## Method
+
+| Keep the Gaussians that matter | Share the view-dependent color basis |
+| :--- | :--- |
+| **Attention-weighted pruning.** Interpret alpha blending as rendering attention, aggregate contributions over views, and use an energy-retention objective to derive scene-adaptive pruning budgets. | **Factored view-dependent color.** Use five scalar mixing weights over a shared learned basis, reducing per-Gaussian attributes from 62 to 22. |
+
+<img src="assets/pipeline.png" width="100%" alt="LeanGS pipeline: attention-weighted pruning and factored view-dependent color" />
+
+<details>
+<summary><b>View the paper's qualitative comparison and rank analysis</b></summary>
+
+<img src="assets/teaser-web.webp" width="100%" alt="Qualitative comparison with PUP 3D-GS and comparison of ranks across evaluated methods" />
+
+The figure is reproduced from the paper. See the [paper](https://doi.org/10.1145/3767308.3835628) for comparison settings and the complete quantitative evaluation.
+
+</details>
+
+---
+
+## Getting started
 
 The environment targets Linux with an NVIDIA GPU, a CUDA toolkit with `nvcc`, and a compatible C++ compiler. The paper experiments used an RTX 4090. The source environment specifies Python 3.7.13, PyTorch 1.12.1 and CUDA runtime 11.6.
 
