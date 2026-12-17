@@ -1,58 +1,38 @@
 <div align="center">
 
-<img src="assets/project-banner.png" width="100%" alt="LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color. ACM Multimedia 2026. 24.88 MB average model size, 96.3% smaller than standard 3DGS, and 0.06 dB PSNR decrease." />
-
-**ACM Multimedia 2026**
+<h1>LeanGS: Compact 3D Gaussian Splatting with Attention-Weighted Pruning and Factored View-Dependent Color</h1>
+<h2>ACM Multimedia 2026</h2>
 
 <a href="https://github.com/xmdcv">Mingda Xu</a><sup>&#42;</sup> &nbsp; · &nbsp; Xuanchen Lu<sup>&#42;</sup> &nbsp; · &nbsp; Boyu Cao &nbsp; · &nbsp; Xiaohan Zhang &nbsp; · &nbsp; Qi Liu<sup>†</sup>
 
 South China University of Technology<br>
 <sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
 
-<a href="https://doi.org/10.1145/3767308.3835628"><img src="assets/badges/paper.svg" alt="Read the paper" /></a>
-<a href="https://github.com/xmdcv/LeanGS-demo"><img src="assets/badges/demo.svg" alt="Project page and interactive demos" /></a>
-<a href="README_zh-CN.md"><img src="assets/badges/chinese.svg" alt="中文说明" /></a>
-<a href="docs/DATASETS.md"><img src="assets/badges/data.svg" alt="Data preparation" /></a>
-<a href="docs/EXPERIMENTS.md"><img src="assets/badges/experiments.svg" alt="Experiment guide" /></a>
-
-[Overview](#overview) · [Method](#method) · [Getting started](#getting-started) · [Training](#train-one-scene) · [Evaluation](#render-and-evaluate) · [Citation](#citation)
+[🌐 Homepage](https://xmdcv.github.io/LeanGS-demo/paper/) &nbsp; | &nbsp; [📄 Paper](https://doi.org/10.1145/3767308.3835628) &nbsp; | &nbsp; [🎮 Interactive Demo](https://github.com/xmdcv/LeanGS-demo) &nbsp; | &nbsp; [中文说明](README_zh-CN.md)
 
 </div>
 
-## Overview
+<p align="center">
+  <img src="assets/teaser-web.webp" width="800" alt="LeanGS preserves visual quality with smaller models; qualitative comparison and ranking from the paper." />
+</p>
 
-**Compact at the source. Ready to render.** LeanGS jointly removes redundant Gaussians and factors view-dependent appearance into a small set of per-Gaussian coefficients and a shared learned basis. Both modules operate during training, without requiring post-hoc compression to reach the reported model size.
+## 🚀 What Makes LeanGS Special?
 
-| Average model size | Storage reduction | PSNR decrease | Evaluation |
-| :---: | :---: | :---: | :---: |
-| **24.88 MB** | **96.3%** | **0.06 dB** | **13 scenes · 3 datasets** |
+LeanGS is a **compact 3D Gaussian Splatting framework** that reduces both the number of Gaussians and the storage needed for each one. It produces a compact representation directly during training.
 
-<sub>Results reported in the paper, relative to standard 3DGS and before optional post-hoc compression. Browser export sizes are listed separately in the companion viewer.</sub>
+- **📦 Compact models:** **24.88 MB** average model size across 13 scenes, a **96.3% storage reduction** relative to standard 3DGS.
+- **🎨 Preserved visual quality:** only **0.06 dB average PSNR decrease** in the paper's evaluation.
+- **🎯 Attention-weighted pruning:** derive scene-adaptive pruning budgets from an energy-retention objective over rendering contributions.
+- **🧩 Factored view-dependent color:** replace 48 spherical-harmonic coefficients with five scalar weights over a shared learned basis, reducing per-Gaussian attributes from **62 to 22**.
+- **🔧 Compatible with further compression:** optional post-hoc quantization reduces the model size to **9.2 MB**, as reported in the paper.
 
-### Project page & interactive scenes
+## 🏗️ Method Overview
 
-The [companion repository](https://github.com/xmdcv/LeanGS-demo) contains the project website and **13 browser-based scenes** from Mip-NeRF 360, Tanks & Temples, and Deep Blending. It also supports local LeanGS and standard 3DGS model loading. This repository contains the training, rendering, and evaluation implementation.
+<img src="assets/pipeline.png" width="100%" alt="LeanGS combines attention-weighted Gaussian pruning with factored view-dependent color." />
 
-## Method
+**Attention-weighted pruning** removes low-contribution primitives, while **factored view-dependent color** shares a learned view basis across Gaussians. The two modules reduce redundancy at the source, before any optional post-hoc compression.
 
-| Keep the Gaussians that matter | Share the view-dependent color basis |
-| :--- | :--- |
-| **Attention-weighted pruning.** Interpret alpha blending as rendering attention, aggregate contributions over views, and use an energy-retention objective to derive scene-adaptive pruning budgets. | **Factored view-dependent color.** Use five scalar mixing weights over a shared learned basis, reducing per-Gaussian attributes from 62 to 22. |
-
-<img src="assets/pipeline.png" width="100%" alt="LeanGS pipeline: attention-weighted pruning and factored view-dependent color" />
-
-<details>
-<summary><b>View the paper's qualitative comparison and rank analysis</b></summary>
-
-<img src="assets/teaser-web.webp" width="100%" alt="Qualitative comparison with PUP 3D-GS and comparison of ranks across evaluated methods" />
-
-The figure is reproduced from the paper. See the [paper](https://doi.org/10.1145/3767308.3835628) for comparison settings and the complete quantitative evaluation.
-
-</details>
-
----
-
-## Getting started
+## 🚀 Quick Start
 
 The environment targets Linux with an NVIDIA GPU, a CUDA toolkit with `nvcc`, and a compatible C++ compiler. The paper experiments used an RTX 4090. The source environment specifies Python 3.7.13, PyTorch 1.12.1 and CUDA runtime 11.6.
 
@@ -71,11 +51,11 @@ python -m pip install ./submodules/simple-knn
 python -m pip install ./submodules/fused-ssim
 ```
 
-## Data
+## 📂 Datasets
 
 Prepare the 13 scenes from Mip-NeRF 360, Tanks & Temples and Deep Blending as described in [Data preparation](docs/DATASETS.md). Datasets and trained models are stored separately from the source repository.
 
-## Train one scene
+## 🎯 Training
 
 Run the rank-5 bicycle configuration in the activated environment and replace the dataset path with your own:
 
@@ -90,7 +70,7 @@ CUDA_VISIBLE_DEVICES=0 python train.py \
   --use_lr_vdcf --lr_vdcf_k 5 --prune_top_k 4 --prune_ratio 0.25
 ```
 
-## Render and evaluate
+## 📊 Rendering & Evaluation
 
 Pass the color-model options explicitly when rendering the trained rank-5 model:
 
@@ -104,7 +84,7 @@ CUDA_VISIBLE_DEVICES=0 python metrics.py -m ./output/leangs/bicycle
 
 The model consists of the point-cloud file **and** its learned view-basis weights; keep both when moving a checkpoint. See [Experiment guide](docs/EXPERIMENTS.md) for output paths and scene-specific settings.
 
-## Run all 13 scenes
+## ⚡ Run All 13 Scenes
 
 Set the dataset locations, output directory and GPU, then run the training and evaluation launchers:
 
@@ -119,7 +99,7 @@ bash scripts/train_all.sh
 bash scripts/evaluate_all.sh
 ```
 
-## Repository layout
+## 🗂️ Repository Structure
 
 ```text
 arguments/          Model and optimization options
@@ -134,7 +114,7 @@ render.py           Rendering entry point
 metrics.py          Image quality evaluation
 ```
 
-## Citation
+## 📖 Citation
 
 ```bibtex
 @inproceedings{xu2026leangs,
@@ -146,6 +126,6 @@ metrics.py          Image quality evaluation
 }
 ```
 
-## Acknowledgments and licenses
+## 🙏 Acknowledgements & Licenses
 
 This implementation builds on [FastGS](https://github.com/fastgs/FastGS) and the original [3D Gaussian Splatting](https://github.com/graphdeco-inria/gaussian-splatting) codebase. Third-party sources retain their original copyright and license notices. The repository contains material under multiple licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md), [the inherited FastGS notice](LICENSE), [the original Gaussian Splatting license](LICENSE_ORIGINAL.md), and component-specific licenses under `submodules/`.
